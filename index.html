@@ -478,7 +478,7 @@
         .next-batch { display: block; max-width: 40rem; }
         .waitlist-body p + p { margin-top: 1rem; }
         .batch-terms { grid-area: 1 / 2 / 3 / 3; }
-        .terms div {
+        .terms div:not([hidden]) {
             display: flex;
             justify-content: space-between;
             gap: 1rem;
@@ -930,6 +930,8 @@
             <div class="batch-terms">
                 <dl class="terms">
                     <div><dt data-ru="Тираж">Batch size</dt><dd data-ru="12 аппаратов">12 units</dd></div>
+                    <div class="reserve-row" hidden><dt data-ru="В резерве">Reserved</dt><dd></dd></div>
+                    <div class="available-row" hidden><dt data-ru="Свободно">Available</dt><dd></dd></div>
                     <div><dt data-ru="Готовность">Estimated completion</dt><dd data-ru="Середина весны">Mid-spring</dd></div>
                     <div><dt data-ru="Цена">Price</dt><dd data-ru="€1800">€1,800</dd></div>
                     <div><dt data-ru="Предоплата">Deposit</dt><dd>€900 (50%)</dd></div>
@@ -954,6 +956,20 @@
                 element.dataset.ru = element.dataset[batchState + 'Ru'];
                 element.textContent = element.dataset[batchState + 'En'];
             });
+        }
+        if (batchState === 'open') {
+            // Batch 6 inventory is maintained manually, including temporary holds.
+            const total = 12;
+            const reserved = 5;
+            const available = total - reserved;
+            const link = document.querySelector('.batch-link');
+            link.dataset.ru = `Партия №6 · Свободно ${available} из ${total} ↓`;
+            link.textContent = `Batch #6 · ${available} of ${total} available ↓`;
+            for (const [selector, count] of [['.reserve-row', reserved], ['.available-row', available]]) {
+                const row = document.querySelector(selector);
+                row.querySelector('dd').textContent = count;
+                row.hidden = false;
+            }
         }
         if (batchState === 'sold') {
             document.querySelector('.batch-terms').hidden = true;
