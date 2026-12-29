@@ -25,7 +25,7 @@
         }
 
         body {
-            font-family: 'Roboto Mono', monospace;
+            font-family: 'Roboto Mono', Menlo, 'Courier New', monospace;
             background: #fff;
             color: #000;
             overflow-x: hidden;
@@ -243,7 +243,7 @@
             letter-spacing: 0.15em;
             text-transform: uppercase;
             font-weight: 500;
-            font-family: 'Roboto Mono', monospace;
+            font-family: 'Roboto Mono', Menlo, 'Courier New', monospace;
             transition: all 0.3s ease;
         }
 
@@ -272,70 +272,13 @@
             background: #000;
         }
 
-        .batch-section {
+        .batch-link {
+            display: block;
+            padding: 2rem 1rem;
             text-align: center;
-            padding: 4rem 2rem;
+            color: inherit;
+            text-underline-offset: 0.35em;
             border-bottom: 1px solid #ddd;
-        }
-
-        .batch-title {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-            margin-bottom: 3rem;
-        }
-
-        .batch-progress {
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 4px;
-            background: #ddd;
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #000;
-            width: 90%;
-            transition: width 0.3s ease;
-        }
-
-        .batch-count {
-            font-size: 1.5rem;
-            font-weight: 300;
-            letter-spacing: 0.1em;
-            margin-bottom: 2rem;
-        }
-
-        .batch-next {
-            font-size: 0.9rem;
-            letter-spacing: 0.15em;
-            opacity: 0.5;
-            text-transform: uppercase;
-            margin-bottom: 3rem;
-        }
-
-        .batch-button {
-            display: inline-block;
-            padding: 1.5rem 4rem;
-            border: 2px solid #000;
-            color: #000;
-            text-decoration: none;
-            font-size: 1rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .batch-button:hover {
-            background: #000;
-            color: #fff;
         }
 
         .gallery {
@@ -445,7 +388,7 @@
             justify-content: space-between;
             align-items: center;
             transition: opacity 0.3s ease;
-            font-family: 'Roboto Mono', monospace;
+            font-family: 'Roboto Mono', Menlo, 'Courier New', monospace;
         }
 
         .faq-question:hover {
@@ -502,98 +445,68 @@
             color: #fff;
         }
 
-        .cta-section {
-            text-align: center;
-            padding: 6rem 2rem;
+        .waitlist {
+            max-width: 1040px;
+            margin: auto;
+            padding: 6rem 3rem;
+            scroll-margin-top: 5rem;
         }
 
-        .preorder-subtitle {
-            font-size: 0.95rem;
-            font-weight: 300;
-            line-height: 1.8;
-            opacity: 0.6;
-            margin: 0 auto 4rem;
-            max-width: 600px;
-            letter-spacing: 0.03em;
-        }
-
-        .preorder-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            max-width: 1000px;
-            margin: 0 auto 2rem;
-            border: 1px solid #ddd;
-        }
-
-        .preorder-card {
-            padding: 2.5rem 2rem;
-            border-right: 1px solid #ddd;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .preorder-card:last-child {
-            border-right: none;
-        }
-
-        .preorder-label {
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 0.2em;
+        .batch-status {
+            margin-bottom: 0.6rem;
+            color: #555;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            opacity: 0.4;
+            letter-spacing: 0.12em;
         }
 
-        .preorder-value {
-            font-size: 2.6rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            line-height: 1;
+        .waitlist h2 {
+            font-size: clamp(1.45rem, 3.3vw, 2.4rem);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
         }
 
-        .preorder-unit {
-            font-size: 1.1rem;
-            font-weight: 400;
+        .waitlist-body {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            column-gap: 8%;
+            line-height: 1.65;
+            font-size: 0.95rem;
         }
 
-        .preorder-sub {
+        .next-batch { display: block; max-width: 40rem; }
+        .waitlist-body p + p { margin-top: 1rem; }
+        .batch-terms { grid-area: 1 / 2 / 3 / 3; }
+        .terms div {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .terms div:first-child { padding-top: 0; }
+        .terms dd { font-weight: 600; text-align: right; }
+        .terms-note {
+            color: #555;
             font-size: 0.8rem;
-            font-weight: 300;
-            opacity: 0.4;
-            letter-spacing: 0.03em;
+            margin-top: 0.9rem;
         }
-
-        .preorder-payment {
-            font-size: 0.8rem;
-            font-weight: 300;
-            opacity: 0.45;
-            letter-spacing: 0.08em;
-            max-width: 1000px;
-            margin: 0 auto 4rem;
-            text-align: center;
-        }
-
         .cta-button {
             display: inline-block;
-            padding: 1.5rem 4rem;
-            border: 2px solid #000;
-            color: #000;
+            align-self: start;
+            justify-self: start;
+            margin-top: 1.5rem;
+            padding: 1.1rem 2rem;
+            background: #111;
+            color: white;
             text-decoration: none;
-            font-size: 1rem;
-            letter-spacing: 0.2em;
             text-transform: uppercase;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            margin-top: 2rem;
+            letter-spacing: 0.08em;
+            font-size: 0.9rem;
+            text-align: center;
         }
-
-        .cta-button:hover {
-            background: #000;
-            color: #fff;
-        }
+        .cta-button:hover { background: #333; }
 
         footer {
             text-align: center;
@@ -601,6 +514,26 @@
             font-size: 0.85rem;
             letter-spacing: 0.15em;
             opacity: 0.4;
+        }
+
+        .language {
+            font: 500 0.8rem monospace;
+            background: white;
+            border: 1px solid;
+            padding: 0.4rem 0.6rem;
+            color: black;
+            cursor: pointer;
+        }
+        .language:hover { background: black; color: white; }
+        @media (max-width: 1200px) {
+            .navbar { padding: 1rem; }
+            .nav-menu { gap: 1rem; }
+        }
+        @media (max-width: 1000px) {
+            .navbar { flex-direction: column; gap: 0.65rem; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem; }
+            .nav-menu a { font-size: 0.75rem; }
+            .waitlist { scroll-margin-top: 8rem; }
         }
 
         @media (max-width: 968px) {
@@ -615,22 +548,21 @@
 
         @media (max-width: 768px) {
             .section-title {
-                font-size: 2rem;
+                font-size: clamp(1.05rem, 5vw, 2rem);
+                letter-spacing: 0.1em;
             }
-            .preorder-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .specs-table { table-layout: fixed; }
+            .specs-table td { overflow-wrap: anywhere; }
+            .waitlist { padding: 3rem 1.25rem; }
+            .waitlist h2 {
+                font-size: clamp(1rem, 5.2vw, 1.45rem);
+                letter-spacing: 0.035em;
+                margin-bottom: 1.25rem;
             }
-            .preorder-card:nth-child(2) {
-                border-right: none;
-            }
-            .preorder-card:nth-child(3) {
-                border-top: 1px solid #ddd;
-                grid-column: 1 / -1;
-                border-right: none;
-            }
-            .preorder-value {
-                font-size: 2rem;
-            }
+            .waitlist-body { grid-template-columns: 1fr; gap: 1.5rem; font-size: 0.875rem; }
+            .batch-terms { grid-area: auto; }
+            .next-batch .cta-button { margin-top: 1.5rem; }
+            .cta-button { margin-top: 0; width: 100%; padding: 1.1rem 0.5rem; }
             .gallery {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -648,7 +580,7 @@
                 height: 12px;
             }
             .nav-menu {
-                gap: 1rem;
+                gap: 0.35rem 0.85rem;
                 flex-wrap: wrap;
                 justify-content: center;
             }
@@ -659,17 +591,8 @@
                 font-size: 0.9rem;
             }
             .specs-table td {
-                padding: 1rem 1.5rem;
-                font-size: 0.85rem;
-            }
-            .batch-section {
-                padding: 3rem 1.5rem;
-            }
-            .batch-title {
-                font-size: 1.5rem;
-            }
-            .batch-count {
-                font-size: 1.2rem;
+                padding: 1rem 0.5rem;
+                font-size: 0.8rem;
             }
             .carousel-controls {
                 gap: 1rem;
@@ -689,14 +612,15 @@
         <div class="nav-logo">
             <img src="wave-logo.png" alt="Wave" class="logo-wave">
             MAGNITRON LAB
+            <button type="button" class="language" lang="ru" aria-label="На русском">RU</button>
         </div>
         <ul class="nav-menu">
-            <li><a href="#about">About</a></li>
-            <li><a href="#videos">Videos</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#specs">Specs</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#preorder">Pre-Order</a></li>
+            <li><a href="#about" data-ru="О проекте">About</a></li>
+            <li><a href="#videos" data-ru="Видео">Videos</a></li>
+            <li><a href="#gallery" data-ru="Фото">Gallery</a></li>
+            <li><a href="#specs" data-ru="Характеристики">Specs</a></li>
+            <li><a href="#faq" data-ru="Вопросы">FAQ</a></li>
+            <li><a href="#preorder" data-open-ru="Предзаказ" data-open-en="Pre-order" data-ru="Лист ожидания">Waitlist</a></li>
         </ul>
     </nav>
 
@@ -704,16 +628,16 @@
         <video class="hero-video" autoplay muted loop playsinline>
             <source src="mag_weeb_l.mp4" type="video/mp4">
         </video>
-        <div class="scroll-indicator">↓ SCROLL</div>
+        <div class="scroll-indicator" data-ru="↓ ЛИСТАЙТЕ">↓ SCROLL</div>
     </section>
 
     <section class="section" id="about">
         <div class="container">
             <div class="about-content">
                 <div class="about-text">
-                    <p>Magnitron Lab is a collaborative project between Shine Grooves and Gost Zvuk, focused on the design and production of experimental cassette-based musical instruments.</p>
-                    <p>At the core of Magnitron Lab is Andrey Kurokhtin — an engineer and artist who personally designs, engineers, and hand-assembles every Magnitron unit in Yekaterinburg. Each device is built entirely by hand, resulting in a strictly limited output of around 30 units per year.</p>
-                    <p>The current iteration is Magnitron-2, reflecting an ongoing engineering evolution of the instrument. While each new version introduces technical improvements and refinements, every Magnitron generation retains its own sonic character and functional advantages, making each release distinct rather than obsolete.</p>
+                    <p data-ru="Shine Grooves и ГОСТ ЗВУК совместно разрабатывают и выпускают кассетные музыкальные инструменты под маркой Magnitron Lab.">Magnitron Lab is a collaborative project between Shine Grooves and Gost Zvuk, focused on the design and production of experimental cassette-based musical instruments.</p>
+                    <p data-ru="Инженер и музыкант Andrey Kurokhtin разработал Magnitron и вручную собирает каждый аппарат в Екатеринбурге. За год он выпускает около 30 экземпляров.">Engineer and artist Andrey Kurokhtin designs and hand-assembles every Magnitron unit in Yekaterinburg. Each device is built entirely by hand, resulting in a strictly limited output of around 30 units per year.</p>
+                    <p data-ru="В Magnitron-2 две кассетные деки и двухканальный микшер объединены в одном корпусе. Скорость каждой деки регулируется независимо в пределах ±50%.">The current iteration is Magnitron-2, reflecting an ongoing engineering evolution of the instrument. While each new version introduces technical improvements and refinements, every Magnitron generation retains its own sonic character and functional advantages, making each release distinct rather than obsolete.</p>
                 </div>
                 <div class="about-image">
                     <img src="product-top.jpg" alt="Magnitron-2">
@@ -724,7 +648,7 @@
 
     <section class="video-section" id="videos">
         <div class="container">
-            <h2 class="section-title">PERFORMANCES</h2>
+            <h2 class="section-title" data-ru="ЛАЙВЫ">PERFORMANCES</h2>
             <div class="video-carousel">
                 <div class="carousel-container">
                     <div class="carousel-track">
@@ -751,8 +675,8 @@
                     </div>
                 </div>
                 <div class="carousel-controls">
-                    <button class="carousel-btn" onclick="prevSlide()">← PREV</button>
-                    <button class="carousel-btn" onclick="nextSlide()">NEXT →</button>
+                    <button class="carousel-btn" onclick="prevSlide()" data-ru="← НАЗАД">← PREV</button>
+                    <button class="carousel-btn" onclick="nextSlide()" data-ru="ДАЛЕЕ →">NEXT →</button>
                 </div>
                 <div class="carousel-indicators">
                     <div class="indicator active" onclick="goToSlide(0)"></div>
@@ -764,17 +688,7 @@
         </div>
     </section>
 
-    <section class="batch-section">
-        <div class="batch-title">BATCH #6 — LATE AUTUMN 2026</div>
-        <div class="batch-progress">
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: 0%"></div>
-            </div>
-            <div class="batch-count">0 of 10 spots reserved</div>
-            <div class="batch-next">Orders open Late Autumn 2026</div>
-            <a href="https://t.me/magnitronlab_bot" class="batch-button">Join Waitlist</a>
-        </div>
-    </section>
+    <a class="batch-link" href="#preorder" data-sold-ru="Партия №6 · Распродано ↓" data-sold-en="Batch #6 sold out ↓" data-open-ru="Партия №6 · Предзаказ ↓" data-open-en="Batch #6 · Pre-order ↓" data-ru="Партия №6 · Лист ожидания ↓">Batch #6 · Waitlist ↓</a>
 
     <section class="section" id="gallery">
         <div class="container">
@@ -803,120 +717,120 @@
 
     <section class="section" id="specs">
         <div class="container">
-            <h2 class="section-title">SPECIFICATIONS</h2>
+            <h2 class="section-title" data-ru="ХАРАКТЕРИСТИКИ">SPECIFICATIONS</h2>
             
             <div class="specs-section">
-                <div class="specs-section-title">Tape Mechanism</div>
+                <div class="specs-section-title" data-ru="Лентопротяжный механизм">Tape Mechanism</div>
                 <table class="specs-table">
                     <tr>
-                        <td>Speed</td>
-                        <td>Nominal 4.76 cm/s (adjustable ±50%)</td>
+                        <td data-ru="Скорость">Speed</td>
+                        <td data-ru="Номинальная скорость 4,76 см/с (регулировка ±50%)">Nominal 4.76 cm/s (adjustable ±50%)</td>
                     </tr>
                     <tr>
-                        <td>Wow and Flutter</td>
+                        <td data-ru="Коэффициент детонации">Wow and Flutter</td>
                         <td>0.05 – 0.1%</td>
                     </tr>
                     <tr>
-                        <td>Frequency Response</td>
-                        <td>Type I: 40 Hz – 14 kHz / Type II: 40 Hz – 17 kHz / Type IV: 30 Hz – 21 kHz</td>
+                        <td data-ru="Частотный диапазон">Frequency Response</td>
+                        <td data-ru="Тип I: 40 Гц – 14 кГц / Тип II: 40 Гц – 17 кГц / Тип IV: 30 Гц – 21 кГц">Type I: 40 Hz – 14 kHz / Type II: 40 Hz – 17 kHz / Type IV: 30 Hz – 21 kHz</td>
                     </tr>
                     <tr>
-                        <td>Stereo Tracks</td>
-                        <td>2 (Stereo)</td>
-                    </tr>
-                </table>
-            </div>
-
-            <div class="specs-section">
-                <div class="specs-section-title">Mixer Panel</div>
-                <table class="specs-table">
-                    <tr>
-                        <td>Channels</td>
-                        <td>2, with independent pitch control per deck</td>
-                    </tr>
-                    <tr>
-                        <td>Equalizer</td>
-                        <td>3-band EQ per channel (Bass, Mid, Treble with boost/cut)</td>
-                    </tr>
-                    <tr>
-                        <td>Pre-listening</td>
-                        <td>Available in headphones with smooth switching</td>
-                    </tr>
-                    <tr>
-                        <td>Master Volume</td>
-                        <td>Rotary knob</td>
+                        <td data-ru="Дорожки">Stereo Tracks</td>
+                        <td data-ru="2 (стерео)">2 (Stereo)</td>
                     </tr>
                 </table>
             </div>
 
             <div class="specs-section">
-                <div class="specs-section-title">Inputs and Outputs</div>
+                <div class="specs-section-title" data-ru="Микшер">Mixer Panel</div>
                 <table class="specs-table">
                     <tr>
-                        <td>Line Inputs</td>
-                        <td>2 (Stereo RCA)</td>
+                        <td data-ru="Каналы">Channels</td>
+                        <td data-ru="2, с независимой регулировкой скорости каждой деки">2, with independent pitch control per deck</td>
                     </tr>
                     <tr>
-                        <td>Phono Inputs</td>
-                        <td>2 (Stereo RCA)</td>
+                        <td data-ru="Эквалайзер">Equalizer</td>
+                        <td data-ru="Трёхполосный на каждом канале (НЧ, СЧ, ВЧ)">3-band EQ per channel (Bass, Mid, Treble with boost/cut)</td>
                     </tr>
                     <tr>
-                        <td>Master Output</td>
-                        <td>1 (Stereo RCA)</td>
+                        <td data-ru="Предпрослушивание">Pre-listening</td>
+                        <td data-ru="В наушниках с плавным переключением">Available in headphones with smooth switching</td>
                     </tr>
                     <tr>
-                        <td>Recording Output</td>
-                        <td>1 (Stereo RCA)</td>
-                    </tr>
-                    <tr>
-                        <td>Headphone Output</td>
-                        <td>1 (6.3 mm Jack)</td>
+                        <td data-ru="Общая громкость">Master Volume</td>
+                        <td data-ru="Поворотный регулятор">Rotary knob</td>
                     </tr>
                 </table>
             </div>
 
             <div class="specs-section">
-                <div class="specs-section-title">Indicators</div>
+                <div class="specs-section-title" data-ru="Входы и выходы">Inputs and Outputs</div>
                 <table class="specs-table">
                     <tr>
-                        <td>Type</td>
-                        <td>Stereo VU meters with calibration capability</td>
+                        <td data-ru="Линейные входы">Line Inputs</td>
+                        <td data-ru="2 (стерео RCA)">2 (Stereo RCA)</td>
                     </tr>
                     <tr>
-                        <td>Function</td>
-                        <td>Displays summed stereo signal (Deck 1 + Deck 2)</td>
+                        <td data-ru="Входы Phono">Phono Inputs</td>
+                        <td data-ru="2 (стерео RCA)">2 (Stereo RCA)</td>
+                    </tr>
+                    <tr>
+                        <td data-ru="Основной выход">Master Output</td>
+                        <td data-ru="1 (стерео RCA)">1 (Stereo RCA)</td>
+                    </tr>
+                    <tr>
+                        <td data-ru="Выход для записи">Recording Output</td>
+                        <td data-ru="1 (стерео RCA)">1 (Stereo RCA)</td>
+                    </tr>
+                    <tr>
+                        <td data-ru="Выход для наушников">Headphone Output</td>
+                        <td data-ru="1 (джек 6,3 мм)">1 (6.3 mm Jack)</td>
                     </tr>
                 </table>
             </div>
 
             <div class="specs-section">
-                <div class="specs-section-title">Power and Dimensions</div>
+                <div class="specs-section-title" data-ru="Индикаторы">Indicators</div>
                 <table class="specs-table">
                     <tr>
-                        <td>Power Supply</td>
-                        <td>200-230V AC, 50/60 Hz</td>
+                        <td data-ru="Тип">Type</td>
+                        <td data-ru="Стрелочные VU-индикаторы с калибровкой">Stereo VU meters with calibration capability</td>
                     </tr>
                     <tr>
-                        <td>Dimensions</td>
-                        <td>492 mm × 386 mm × 123 mm</td>
-                    </tr>
-                    <tr>
-                        <td>Weight</td>
-                        <td>6 kg</td>
+                        <td data-ru="Назначение">Function</td>
+                        <td data-ru="Показывают суммарный стереосигнал обеих дек">Displays summed stereo signal (Deck 1 + Deck 2)</td>
                     </tr>
                 </table>
             </div>
 
             <div class="specs-section">
-                <div class="specs-section-title">Operating Environment</div>
+                <div class="specs-section-title" data-ru="Питание и размеры">Power and Dimensions</div>
                 <table class="specs-table">
                     <tr>
-                        <td>Temperature Range</td>
-                        <td>-5°C to +45°C</td>
+                        <td data-ru="Питание">Power Supply</td>
+                        <td data-ru="200–230 В переменного тока, 50/60 Гц">200-230V AC, 50/60 Hz</td>
                     </tr>
                     <tr>
-                        <td>Humidity</td>
-                        <td>Up to 80%</td>
+                        <td data-ru="Размеры">Dimensions</td>
+                        <td data-ru="492 × 386 × 123 мм">492 mm × 386 mm × 123 mm</td>
+                    </tr>
+                    <tr>
+                        <td data-ru="Вес">Weight</td>
+                        <td data-ru="6 кг">6 kg</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="specs-section">
+                <div class="specs-section-title" data-ru="Условия эксплуатации">Operating Environment</div>
+                <table class="specs-table">
+                    <tr>
+                        <td data-ru="Температура">Temperature Range</td>
+                        <td data-ru="От −5 °C до +45 °C">-5°C to +45°C</td>
+                    </tr>
+                    <tr>
+                        <td data-ru="Влажность">Humidity</td>
+                        <td data-ru="До 80%">Up to 80%</td>
                     </tr>
                 </table>
             </div>
@@ -925,95 +839,147 @@
 
     <section class="faq-section" id="faq">
         <div class="container">
-            <h2 class="section-title">FAQ</h2>
+            <h2 class="section-title" data-ru="ВОПРОСЫ И ОТВЕТЫ">FAQ</h2>
             <div class="faq-container">
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>Can I use Magnitron as a mixer for my vinyl decks?</span>
+                        <span data-ru="Когда рассчитывается стоимость доставки?">When is shipping calculated?</span>
                         <span class="faq-toggle">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" data-ru="Стоимость доставки рассчитывается при отправке и оплачивается отдельно.">Shipping costs are calculated at dispatch.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-ru="Можно ли выбрать тип вилки?">Can I choose the plug type?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer" data-ru="Тип вилки можно согласовать при заказе. Все аппараты рассчитаны на 200–230 В, 50/60 Гц. Индивидуальные доработки не предусмотрены.">We can arrange the plug type with you. All units require 200–230 V AC, 50/60 Hz. We don’t offer custom modifications.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span data-ru="Можно ли подключить два проигрывателя винила?">Can I use Magnitron as a mixer for my vinyl decks?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer" data-ru="Да, для этого есть два входа Phono.">
                         Yes you can, Magnitron has 2 phono inputs.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>Can I record tapes with Magnitron?</span>
+                        <span data-ru="Поддерживается ли запись на кассету?">Can I record tapes with Magnitron?</span>
                         <span class="faq-toggle">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" data-ru="Нет, обе деки работают только на воспроизведение.">
                         No, you can't.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>What is the pitch range?</span>
+                        <span data-ru="В каких пределах регулируется скорость ленты?">What is the pitch range?</span>
                         <span class="faq-toggle">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" data-ru="На каждой деке скорость регулируется в пределах ±50% от номинальной.">
                         ±50% from the nominal tape speed.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>Is there a warranty?</span>
+                        <span data-ru="Есть ли гарантия?">Is there a warranty?</span>
                         <span class="faq-toggle">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" data-ru="Срок гарантии составляет один год. Неисправности, возникшие не по вине владельца, устраняются бесплатно. Гарантия не распространяется на повреждения от ударов и падений. Доставку оплачивает покупатель.">
                         Yes, we offer a 1-year warranty. Warranty service is free for defects not caused by the customer (e.g., no impact or drop damage). Shipping costs are the customer's responsibility.
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button class="faq-question" onclick="toggleFaq(this)">
-                        <span>Are removable jog wheels included?</span>
+                        <span data-ru="Входят ли съёмные джоги в комплект?">Are removable jog wheels included?</span>
                         <span class="faq-toggle">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" data-ru="Да. Джоги позволяют вручную подвести ленту к началу трека и использовать кассету для скретча.">
                         Yes, removable jog wheels are included with every unit. You can use them to cue tracks and perform tape scratching.
                     </div>
                 </div>
             </div>
 
             <div class="manual-download">
-                <a href="MAGNITRON_2_USER_MANUAL_EN.pdf" class="download-btn" download>DOWNLOAD MANUAL (PDF)</a>
+                <a href="MAGNITRON_2_USER_MANUAL_EN.pdf" class="download-btn" download data-ru="СКАЧАТЬ ИНСТРУКЦИЮ (PDF, EN)">DOWNLOAD MANUAL (PDF)</a>
             </div>
         </div>
     </section>
 
-    <section class="cta-section" id="preorder">
-        <h2 class="section-title">PRE-ORDER MAGNITRON</h2>
-        <p class="preorder-subtitle">Pre-orders for the sixth production batch open in Late Autumn 2026.</p>
-
-        <div class="preorder-grid">
-            <div class="preorder-card">
-                <div class="preorder-label">Price</div>
-                <div class="preorder-value">1800 <span class="preorder-unit">EUR</span></div>
-                <div class="preorder-sub">+ Worldwide Shipping</div>
+    <section class="waitlist" id="preorder">
+        <p class="batch-status" data-ru="Лист ожидания" data-sold-ru="Распродано" data-sold-en="Sold out" data-open-ru="Предзаказ открыт" data-open-en="Pre-orders open">Waitlist</p>
+        <h2 data-ru="Magnitron-2 · Партия №6">Magnitron-2 · Batch #6</h2>
+        <div class="waitlist-body">
+            <div>
+                <p data-ru="Оставьте заявку в Telegram. Как только откроется предзаказ, вы получите уведомление в чате с ботом."
+                   data-open-ru="Оставьте заявку в Telegram. Если вы уже в листе ожидания, повторно заполнять анкету не нужно."
+                   data-open-en="Request a pre-order in Telegram. If you’re on the waitlist, you can skip the form."
+                   data-sold-ru="Все 12 аппаратов проданы."
+                   data-sold-en="All 12 units in this batch have been sold.">Joining is free and doesn’t reserve a unit. We’ll notify everyone on Telegram at the same time when pre-orders open.</p>
+                <p data-sold-ru="Оставьте заявку в Telegram, чтобы получить уведомление об открытии предзаказа на следующую партию."
+                   data-sold-en="Join the waitlist for the next batch. We’ll notify you on Telegram when pre-orders open."
+                   data-open-ru="После подачи заявки вы сможете уточнить наличие и получить реквизиты. Аппарат закрепляется за вами после внесения предоплаты." data-open-en="We reserve units in the order deposits arrive."
+                   data-ru="Запись в лист ожидания бесплатна и не гарантирует бронь. Аппарат закрепляется за вами после внесения предоплаты.">We reserve units in the order deposits arrive.</p>
             </div>
-            <div class="preorder-card">
-                <div class="preorder-label">Prepayment</div>
-                <div class="preorder-value">50<span class="preorder-unit">%</span></div>
-                <div class="preorder-sub" style="text-align:center;">Cash · PayPal · Crypto<br>Bank Transfer</div>
+            <div class="batch-terms">
+                <dl class="terms">
+                    <div><dt data-ru="Тираж">Batch size</dt><dd data-ru="12 аппаратов">12 units</dd></div>
+                    <div><dt data-ru="Готовность">Estimated completion</dt><dd data-ru="Середина весны">Mid-spring</dd></div>
+                    <div><dt data-ru="Цена">Price</dt><dd data-ru="€1800">€1,800</dd></div>
+                    <div><dt data-ru="Предоплата">Deposit</dt><dd>€900 (50%)</dd></div>
+                </dl>
+                <p class="terms-note" data-ru="Оплата в евро или в рублях по курсу на день оплаты. Стоимость доставки рассчитывается при отправке.">Shipping is calculated at dispatch. Local taxes are extra.</p>
             </div>
-            <div class="preorder-card">
-                <div class="preorder-label">Production</div>
-                <div class="preorder-value">~3 <span class="preorder-unit">months</span></div>
-                <div class="preorder-sub">Starts after 10 confirmed orders</div>
-            </div>
+            <a href="https://t.me/magnitronlab_bot" class="cta-button" target="_blank" rel="noopener" data-open-ru="Оставить заявку ↗" data-open-en="Pre-order via Telegram ↗"
+               data-sold-ru="Оставить заявку ↗" data-sold-en="Join the waitlist ↗" data-ru="Оставить заявку ↗">Join via Telegram ↗</a>
         </div>
-
-        <a href="https://t.me/magnitronlab_bot" class="cta-button" target="_blank">Join Waitlist</a>
     </section>
 
-    <footer>
-        © 2026 MAGNITRON LAB — HANDCRAFTED IN YEKATERINBURG
+    <footer data-ru="© 2026 MAGNITRON LAB · РУЧНАЯ СБОРКА В ЕКАТЕРИНБУРГЕ">
+        © 2026 MAGNITRON LAB · HANDCRAFTED IN YEKATERINBURG
     </footer>
 
     <script>
+        const pageUrl = new URL(location.href);
+        const preview = location.protocol === 'file:' && pageUrl.searchParams.get('preview');
+        const batchState = ['waitlist', 'open', 'sold'].includes(preview) ? preview : 'open';
+        if (batchState !== 'waitlist') {
+            document.querySelectorAll('[data-' + batchState + '-ru]').forEach(element => {
+                element.dataset.ru = element.dataset[batchState + 'Ru'];
+                element.textContent = element.dataset[batchState + 'En'];
+            });
+        }
+        if (batchState === 'sold') {
+            document.querySelector('.batch-terms').hidden = true;
+            document.querySelector('.waitlist-body').classList.add('next-batch');
+        }
+
+        const languageButton = document.querySelector('.language');
+        const translations = document.querySelectorAll('[data-ru]');
+        translations.forEach(element => element.dataset.en = element.textContent.trim());
+
+        function setLanguage(language) {
+            document.documentElement.lang = language;
+            translations.forEach(element => element.textContent = element.dataset[language]);
+            const next = language === 'ru' ? 'en' : 'ru';
+            languageButton.textContent = next.toUpperCase();
+            languageButton.lang = next;
+            languageButton.setAttribute('aria-label', next === 'ru' ? 'На русском' : 'In English');
+        }
+
+        if (pageUrl.searchParams.get('lang') === 'ru') setLanguage('ru');
+        languageButton.addEventListener('click', () => {
+            setLanguage(languageButton.lang);
+            pageUrl.searchParams.set('lang', document.documentElement.lang);
+            if (location.protocol !== 'file:') history.replaceState(null, '', pageUrl);
+        });
+
         let currentSlide = 0;
         const totalSlides = 4;
 
